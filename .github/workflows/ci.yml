@@ -49,10 +49,6 @@ jobs:
     services:
       mongo:
         image: mongo:9
-        # Sin los secrets (p. ej. en forks) el usuario queda vacío y se descarga de forma anónima.
-        credentials:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
         ports:
           - 27017:27017
         options: >-
@@ -78,17 +74,6 @@ jobs:
     needs: unit
     steps:
       - uses: actions/checkout@v7
-
-      # Con sesión iniciada, Docker Hub permite más descargas que a los runners anónimos.
-      # Sin los secrets (p. ej. en forks) se salta y se descarga de forma anónima.
-      - name: Iniciar sesión en Docker Hub
-        if: env.DOCKERHUB_USERNAME != ''
-        env:
-          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
-        uses: docker/login-action@v4
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Construir y levantar API + MongoDB (espera a los healthchecks)
         run: docker compose up -d --build --wait --wait-timeout 180
