@@ -20,16 +20,20 @@ describe('loadConfig', () => {
       NODE_ENV: 'production',
       PORT: '8080',
       MONGODB_URI: 'mongodb://db:27017/app',
-      CORS_ORIGIN: '*',
+      CORS_ORIGIN: 'https://app.example.com',
       RATE_LIMIT_PER_MINUTE: '30',
       TRUST_PROXY: 'uniquelocal',
     });
     assert.equal(result.env, 'production');
     assert.equal(result.port, 8080);
     assert.equal(result.mongoUri, 'mongodb://db:27017/app');
-    assert.equal(result.corsOrigin, '*');
+    assert.deepEqual(result.corsOrigin, ['https://app.example.com']);
     assert.equal(result.rateLimitPerMinute, 30);
     assert.equal(result.trustProxy, 'uniquelocal');
+  });
+
+  it('rechaza el comodín * en CORS_ORIGIN', () => {
+    assert.throws(() => loadConfig({ CORS_ORIGIN: '*' }), /CORS_ORIGIN/);
   });
 
   it('trata las variables vacías como no definidas', () => {
