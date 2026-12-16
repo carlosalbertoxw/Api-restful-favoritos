@@ -47,7 +47,7 @@ Se leen del archivo `.env` (o `.env.test` en las pruebas) si existe, o del entor
 | ----------------------- | --------------------------------------------------------------------------------- | ------------------------------------- |
 | `PORT`                  | Puerto del servidor                                                               | `5000`                                |
 | `MONGODB_URI`           | Cadena de conexión a MongoDB                                                      | `mongodb://127.0.0.1:27017/bookmarks` |
-| `CORS_ORIGIN`           | Orígenes permitidos: `*` o lista separada por comas                               | sin CORS                              |
+| `CORS_ORIGIN`           | Orígenes permitidos, separados por comas (no admite `*`)                         | sin CORS                              |
 | `RATE_LIMIT_PER_MINUTE` | Peticiones por minuto y por IP en `/api`                                          | `100`                                 |
 | `TRUST_PROXY`           | Proxies de confianza (`trust proxy` de Express) para leer la IP real del cliente | ninguno                               |
 | `NODE_ENV`              | `production`: logs JSON; `development`: logs legibles; `test`: sin logs           | `development`                         |

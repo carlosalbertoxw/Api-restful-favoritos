@@ -13,7 +13,15 @@ const envSchema = z.object({
       .default('mongodb://127.0.0.1:27017/bookmarks'),
   ),
   // Sin definir, la API no envía cabeceras CORS: el frontend la usa desde su mismo origen.
-  CORS_ORIGIN: optional(z.string().optional()),
+  // Solo una lista explícita de orígenes: el comodín `*` abriría la API a cualquier sitio.
+  CORS_ORIGIN: optional(
+    z
+      .string()
+      .refine((value) => !value.split(',').some((origin) => origin.trim() === '*'), {
+        message: 'no admite `*`; indica los orígenes separados por comas',
+      })
+      .optional(),
+  ),
   RATE_LIMIT_PER_MINUTE: optional(z.coerce.number().int().min(1).default(100)),
   // Proxies de confianza delante de la API, con la sintaxis de "trust proxy" de Express:
   // un número de saltos o una lista de redes (p. ej. "uniquelocal" para la red de Docker).
@@ -28,7 +36,6 @@ const envSchema = z.object({
 
 const parseOrigins = (value) => {
   if (value === undefined) return undefined;
-  if (value === '*') return '*';
   return value.split(',').map((origin) => origin.trim());
 };
 
