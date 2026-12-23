@@ -14,6 +14,10 @@ ENV NODE_ENV=production \
     PORT=5000
 WORKDIR /app
 
+# La imagen base se publica con menos frecuencia que los parches de Alpine:
+# se aplican al construir.
+RUN apk upgrade --no-cache
+
 # En ejecución solo se usa node: npm, npx y corepack sobran y arrastran
 # vulnerabilidades de sus propias dependencias.
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
